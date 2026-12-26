@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26.x'
+          check-latest: true
           cache-dependency-path: mcp/go.sum
       - name: Verify formatting
         run: test -z "$(gofmt -l .)"
