@@ -124,6 +124,7 @@ type VehicleStatus struct {
 }
 
 type ArrivalAndDeparture struct {
+	StopID                 string      `json:"stopId"`
 	TripID                 string      `json:"tripId"`
 	ServiceDate            int64       `json:"serviceDate"`
 	RouteID                string      `json:"routeId"`

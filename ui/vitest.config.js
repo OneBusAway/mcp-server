@@ -1,9 +1,13 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 // The Svelte plugin is intentionally omitted: @sveltejs/vite-plugin-svelte v7
 // trips on hot-update inside Vitest's Vite server. Re-add it with hot: false
 // once component tests are introduced.
 export default defineConfig({
+	resolve: {
+		alias: { $lib: fileURLToPath(new URL('./src/lib', import.meta.url)) },
+	},
 	test: {
 		environment: 'jsdom',
 		globals: true,
