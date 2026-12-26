@@ -50,6 +50,7 @@ func TestGetArrivalsForLocationContract(t *testing.T) {
 		"/api/where/agency/test.json": tzAwareAgency,
 		"/api/where/arrivals-and-departures-for-location.json": envelopeEntry(`{
 			"arrivalsAndDepartures":[{
+				"stopId":"test_1013",
 				"tripId":"test_trip",
 				"routeId":"test_10",
 				"routeShortName":"10",
@@ -57,6 +58,11 @@ func TestGetArrivalsForLocationContract(t *testing.T) {
 				"predicted":true,
 				"scheduledArrivalTime":1770000300000,
 				"predictedArrivalTime":1770000360000
+			},{
+				"stopId":"test_1014",
+				"tripId":"test_trip",
+				"routeId":"test_10",
+				"scheduledArrivalTime":1770000420000
 			}]
 		}`),
 	})
@@ -67,8 +73,11 @@ func TestGetArrivalsForLocationContract(t *testing.T) {
 		"radius": 800.0,
 	})
 	page := dataAs[Page[ArrivalResponse]](t, result)
-	if len(page.Items) != 1 {
-		t.Fatalf("nearby arrivals = %#v, want one arrival", page.Items)
+	if len(page.Items) != 2 {
+		t.Fatalf("nearby arrivals = %#v, want two arrivals", page.Items)
+	}
+	if page.Items[0].StopID != "test_1013" || page.Items[1].StopID != "test_1014" {
+		t.Fatalf("nearby arrival stops wrong: %#v", page.Items)
 	}
 	arrival := page.Items[0]
 	if arrival.TripID != "test_trip" || arrival.RouteName != "10" || !arrival.Predicted {

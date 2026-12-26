@@ -2,6 +2,7 @@ package tools
 
 // ArrivalResponse is returned by arrival and departure tools.
 type ArrivalResponse struct {
+	StopID                    string  `json:"stop_id,omitempty"`
 	TripID                    string  `json:"trip_id"`
 	ServiceDateMS             int64   `json:"service_date_ms,omitempty"`
 	RouteID                   string  `json:"route_id"`

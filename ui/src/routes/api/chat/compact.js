@@ -126,7 +126,7 @@ function compact_get_arrivals_for_location(_input, result) {
 	const cap = truncate(arrivals);
 	return {
 		payload: {
-			arrivals: cap.items.map(compactArrivalRow),
+			arrivals: cap.items.map((a) => ({ stop_id: a.stop_id ?? null, ...compactArrivalRow(a) })),
 			truncated: cap.truncated,
 			map_rendered: true,
 		},
