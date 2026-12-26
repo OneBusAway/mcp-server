@@ -298,6 +298,8 @@ func (h *Handler) getTripsForLocation(ctx context.Context, req mcp.CallToolReque
 		"lat":    {fmt.Sprintf("%f", lat)},
 		"lon":    {fmt.Sprintf("%f", lon)},
 		"radius": {fmt.Sprintf("%d", radius)},
+		// Maglev leaves the status, and so the vehicle and its position, out unless asked.
+		"includeStatus": {"true"},
 	}
 
 	resp, err := h.client.TripsForLocation(ctx, params)
@@ -311,7 +313,7 @@ func (h *Handler) getTripsForLocation(ctx context.Context, req mcp.CallToolReque
 
 	results := make([]VehicleResponse, 0, len(list))
 	for _, trip := range list {
-		results = append(results, vehicleResponse(client.TripDetails{TripID: trip.TripID, Status: trip.Status, Trip: trip.Trip}, nil))
+		results = append(results, vehicleResponse(client.TripDetails{TripID: trip.TripID, Status: trip.Status, Trip: trip.Trip}, resp.Data.References.Trips))
 	}
 
 	page, truncated := paginate("get_trips_for_location", results, offset, limit)

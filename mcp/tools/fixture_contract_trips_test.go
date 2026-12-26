@@ -118,11 +118,17 @@ func TestGetVehiclesForAgencyContract(t *testing.T) {
 
 func TestGetTripsForLocationContract(t *testing.T) {
 	handler, upstream := fixtureHandler(t, map[string]string{
-		"/api/where/trips-for-location.json": envelopeList(`[{
-			"tripId":"test_trip",
-			"trip":{"id":"test_trip","routeId":"test_10"},
-			"status":{"activeTripId":"test_trip","phase":"in_progress","vehicleId":"test_bus","position":{"lat":27.9,"lon":-82.4},"activeTrip":{"id":"test_trip","routeId":"test_10"}}
-		}]`),
+		"/api/where/trips-for-location.json": `{
+			"code":200,
+			"data":{
+				"list":[{
+					"tripId":"test_trip",
+					"serviceDate":1770000000000,
+					"status":{"activeTripId":"test_trip","phase":"in_progress","vehicleId":"test_bus","position":{"lat":27.9,"lon":-82.4}}
+				}],
+				"references":{"trips":[{"id":"test_trip","routeId":"test_10"}]}
+			}
+		}`,
 	})
 
 	result := invokeHandler(t, handler.getTripsForLocation, map[string]any{"lat": 27.9, "lon": -82.4})
@@ -134,10 +140,14 @@ func TestGetTripsForLocationContract(t *testing.T) {
 	if vehicle.TripID != "test_trip" || vehicle.RouteID != "test_10" || vehicle.VehicleID != "test_bus" {
 		t.Fatalf("trips-for-location mapping wrong: %#v", vehicle)
 	}
+	if vehicle.Lat != 27.9 || vehicle.Lon != -82.4 || vehicle.ActiveRouteID != "test_10" {
+		t.Fatalf("trips-for-location position/active route wrong: %#v", vehicle)
+	}
 	assertRequestPath(t, upstream, "/api/where/trips-for-location.json", map[string]string{
-		"lat":    "27.900000",
-		"lon":    "-82.400000",
-		"radius": "500",
+		"lat":           "27.900000",
+		"lon":           "-82.400000",
+		"radius":        "500",
+		"includeStatus": "true",
 	})
 }
 
