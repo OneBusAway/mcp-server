@@ -38,7 +38,7 @@ func (h *Handler) registerArrivalTools(s *server.MCPServer) {
 
 	s.AddTool(
 		newPaginatedTool("get_arrivals_for_location",
-			mcp.WithDescription("Get real-time arrivals and departures for all stops within a radius of GPS coordinates. Returns the same arrival detail as get_arrivals_for_stop but for every nearby stop at once. Useful for 'what buses are near me right now?' Returns up to 10 arrivals."),
+			mcp.WithDescription("Get real-time arrivals and departures for all stops within a radius of GPS coordinates. Returns the same arrival detail as get_arrivals_for_stop but for every nearby stop at once, with the stop_id each one is for. Useful for 'what buses are near me right now?' Returns up to 10 arrivals."),
 			mcp.WithNumber("lat", mcp.Required(), mcp.Description("Latitude")),
 			mcp.WithNumber("lon", mcp.Required(), mcp.Description("Longitude")),
 			mcp.WithNumber("radius", mcp.Description("Search radius in meters: 1-5000 (default: 500)")),
@@ -56,6 +56,7 @@ func arrivalResponse(arrival client.ArrivalAndDeparture, references []client.Tri
 		loc = client.DefaultLocation()
 	}
 	result := ArrivalResponse{
+		StopID:               arrival.StopID,
 		TripID:               arrival.TripID,
 		ServiceDateMS:        arrival.ServiceDate,
 		RouteID:              arrival.RouteID,
